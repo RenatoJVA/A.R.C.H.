@@ -28,10 +28,10 @@ function ParamRow({ id, label, description, value, min, max, step, onChange }: P
   return (
     <div className="flex flex-col gap-1">
       <div className="flex justify-between items-baseline">
-        <label htmlFor={id} className="text-xs font-semibold text-nova-primary">
+        <label htmlFor={id} className="text-[10px] font-bold text-nova-muted uppercase tracking-wider">
           {label}
         </label>
-        <span className="font-mono text-xs text-nova-accent font-bold">{value}</span>
+        <span className="font-mono text-xs text-nova-accent font-medium">{value}</span>
       </div>
       <input
         id={id}
@@ -41,17 +41,18 @@ function ParamRow({ id, label, description, value, min, max, step, onChange }: P
         step={step}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="w-full h-1.5 rounded-full appearance-none cursor-pointer
-                   bg-nova-dim
+        className="w-full h-1 rounded-full appearance-none cursor-pointer
+                   bg-nova-dim/40
                    [&::-webkit-slider-thumb]:appearance-none
-                   [&::-webkit-slider-thumb]:w-4
-                   [&::-webkit-slider-thumb]:h-4
+                   [&::-webkit-slider-thumb]:w-3
+                   [&::-webkit-slider-thumb]:h-3
                    [&::-webkit-slider-thumb]:rounded-full
                    [&::-webkit-slider-thumb]:bg-nova-accent
                    [&::-webkit-slider-thumb]:cursor-pointer
-                   [&::-webkit-slider-thumb]:shadow-[0_0_8px_rgba(99,130,255,0.6)]"
+                   hover:[&::-webkit-slider-thumb]:scale-110
+                   transition-all"
       />
-      <p className="text-xs text-nova-muted">{description}</p>
+      <p className="text-[11px] text-nova-muted/70 leading-tight">{description}</p>
     </div>
   )
 }
@@ -94,77 +95,75 @@ export function DockingForm({ onJobCreated }: DockingFormProps) {
     <form
       id="docking-form"
       onSubmit={handleSubmit}
-      className="flex flex-col gap-6 animate-fade-in"
+      className="flex flex-col gap-8 animate-fade-in"
     >
       {/* ── File uploads ───────────────────────────────── */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="flex flex-col gap-2">
-          <h3 className="text-xs font-bold text-nova-muted uppercase tracking-widest">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="flex flex-col gap-3">
+          <h3 className="text-[10px] font-bold text-nova-muted uppercase tracking-[0.2em]">
             Proteína(s)
           </h3>
           <DropZone
             id="drop-proteins"
-            label="Arrastra archivos .pdb / .pdbqt"
-            hint="Acepta múltiples proteínas · drag & drop o click"
+            label="Seleccionar archivos .pdb / .pdbqt"
+            hint="Formatos soportados: PDB, PDBQT"
             accept=".pdb,.pdbqt"
             multiple
             files={proteins}
             onFiles={setProteins}
-            icon="🧬"
           />
         </div>
 
-        <div className="flex flex-col gap-2">
-          <h3 className="text-xs font-bold text-nova-muted uppercase tracking-widest">
+        <div className="flex flex-col gap-3">
+          <h3 className="text-[10px] font-bold text-nova-muted uppercase tracking-[0.2em]">
             Ligandos
           </h3>
           <DropZone
             id="drop-ligands"
-            label="Arrastra ligands.sdf"
-            hint="Un solo archivo .sdf multi-molécula"
+            label="Seleccionar ligands.sdf"
+            hint="Archivo multi-molécula .sdf"
             accept=".sdf"
             files={ligands}
             onFiles={setLigands}
-            icon="💊"
           />
         </div>
       </div>
 
       {/* ── Parameters ─────────────────────────────────── */}
-      <div className="rounded-2xl border border-nova-border bg-nova-surface/60 p-5 flex flex-col gap-5">
-        <h3 className="text-xs font-bold text-nova-muted uppercase tracking-widest">
-          Parámetros de Docking
+      <div className="border-t border-nova-border/50 pt-6 flex flex-col gap-6">
+        <h3 className="text-[10px] font-bold text-nova-muted uppercase tracking-[0.2em]">
+          Configuración avanzada
         </h3>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
           <ParamRow
             id="param-times"
-            label="Repeticiones (times)"
-            description="Nº de corridas de Vina por par"
+            label="Corridas"
+            description="Nº de ejecuciones de Vina por par"
             value={params.times}
             min={1} max={100} step={1}
             onChange={(v) => set('times', v)}
           />
           <ParamRow
             id="param-exhaustiveness"
-            label="Exhaustiveness"
-            description="Mayor = más preciso, más lento"
+            label="Exhaustividad"
+            description="Precisión del algoritmo de búsqueda"
             value={params.exhaustiveness}
             min={2} max={32} step={1}
             onChange={(v) => set('exhaustiveness', v)}
           />
           <ParamRow
             id="param-num-modes"
-            label="Num. Modos"
-            description="Poses de salida por corrida"
+            label="Modos"
+            description="Número de poses resultantes"
             value={params.num_modes}
             min={1} max={30} step={1}
             onChange={(v) => set('num_modes', v)}
           />
           <ParamRow
             id="param-energy-range"
-            label="Energy Range (kcal/mol)"
-            description="Rango de energía para poses"
+            label="Rango de Energía"
+            description="Límite en kcal/mol para poses"
             value={params.energy_range}
             min={1} max={10} step={0.5}
             onChange={(v) => set('energy_range', v)}
@@ -172,23 +171,23 @@ export function DockingForm({ onJobCreated }: DockingFormProps) {
           <ParamRow
             id="param-margin"
             label="Margen (Å)"
-            description="Margen extra del grid box"
+            description="Espacio extra en el grid de docking"
             value={params.margin}
             min={0} max={5} step={0.5}
             onChange={(v) => set('margin', v)}
           />
           <ParamRow
             id="param-cpu-per-job"
-            label="CPUs por job"
-            description="Hilos por cálculo de Vina"
+            label="Hilos CPU"
+            description="Hilos asignados a cada cálculo"
             value={params.cpu_per_job}
             min={1} max={32} step={1}
             onChange={(v) => set('cpu_per_job', v)}
           />
           <ParamRow
             id="param-parallel-jobs"
-            label="Jobs paralelos"
-            description="Pares proteína-ligando simultáneos"
+            label="Jobs Paralelos"
+            description="Número de cálculos simultáneos"
             value={params.parallel_jobs}
             min={1} max={16} step={1}
             onChange={(v) => set('parallel_jobs', v)}
@@ -198,33 +197,35 @@ export function DockingForm({ onJobCreated }: DockingFormProps) {
 
       {/* ── Error ──────────────────────────────────────── */}
       {error && (
-        <div className="rounded-xl bg-nova-error/10 border border-nova-error/30 px-4 py-3 text-nova-error text-sm">
-          ⚠ {error}
+        <div className="rounded border border-nova-error/20 bg-nova-error/5 px-4 py-3 text-nova-error text-[11px] font-medium">
+          {error}
         </div>
       )}
 
       {/* ── Submit ─────────────────────────────────────── */}
-      <button
-        id="btn-submit-job"
-        type="submit"
-        disabled={!canSubmit}
-        className={[
-          'w-full py-3.5 rounded-xl font-bold text-sm tracking-wide transition-all duration-300',
-          'flex items-center justify-center gap-2',
-          canSubmit
-            ? 'bg-gradient-to-r from-nova-accent to-nova-accent-2 text-white shadow-[0_4px_20px_rgba(99,130,255,0.35)] hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(99,130,255,0.45)]'
-            : 'bg-nova-surface text-nova-muted cursor-not-allowed border border-nova-border',
-        ].join(' ')}
-      >
-        {loading ? (
-          <>
-            <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-            Iniciando pipeline…
-          </>
-        ) : (
-          <>⚡ Lanzar Docking</>
-        )}
-      </button>
+      <div className="flex justify-end pt-2">
+        <button
+          id="btn-submit-job"
+          type="submit"
+          disabled={!canSubmit}
+          className={[
+            'min-w-[180px] h-10 rounded text-xs font-semibold tracking-wide transition-all duration-200',
+            'flex items-center justify-center gap-2',
+            canSubmit
+              ? 'bg-nova-accent text-white hover:bg-nova-accent-2 shadow-sm'
+              : 'bg-nova-surface text-nova-muted border border-nova-border/50 cursor-not-allowed',
+          ].join(' ')}
+        >
+          {loading ? (
+            <>
+              <span className="w-3 h-3 border border-white/30 border-t-white rounded-full animate-spin" />
+              Procesando...
+            </>
+          ) : (
+            'Lanzar Docking'
+          )}
+        </button>
+      </div>
     </form>
   )
 }

@@ -10,89 +10,56 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-nova-base font-sans text-nova-primary">
-      {/* ── ambient glow ──────────────────────────────── */}
-      <div className="fixed inset-0 pointer-events-none z-0"
-        style={{
-          background: [
-            'radial-gradient(ellipse at 15% 15%, rgba(99,130,255,0.07) 0%, transparent 55%)',
-            'radial-gradient(ellipse at 85% 85%, rgba(167,139,250,0.05) 0%, transparent 55%)',
-          ].join(','),
-        }}
-      />
 
       {/* ── header ───────────────────────────────────── */}
-      <header className="relative z-10 border-b border-nova-border bg-nova-surface/70 backdrop-blur-md sticky top-0">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-nova-accent to-nova-accent-2 flex items-center justify-center text-lg shadow-[0_4px_16px_rgba(99,130,255,0.4)]">
-              ⚡
-            </div>
-            <div>
-              <h1 className="text-lg font-extrabold tracking-tight">
-                NOVA <span className="text-nova-accent">Docking</span>
-              </h1>
-              <p className="text-xs text-nova-muted leading-none">Molecular Docking Pipeline</p>
-            </div>
+      <header className="border-b border-nova-border bg-nova-surface sticky top-0 z-10">
+        <div className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            {/* wordmark */}
+            <span className="text-sm font-semibold tracking-tight text-nova-primary">
+              ARCH <span className="text-nova-muted font-normal">· Docking</span>
+            </span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4 text-xs text-nova-muted font-mono">
             {running > 0 && (
-              <div className="flex items-center gap-1.5 text-xs text-nova-accent font-semibold">
-                <span className="w-2 h-2 rounded-full bg-nova-accent animate-pulse" />
-                {running} corriendo
-              </div>
+              <span className="flex items-center gap-1.5 text-nova-accent">
+                <span className="w-1.5 h-1.5 rounded-full bg-nova-accent animate-pulse inline-block" />
+                {running} en curso
+              </span>
             )}
-            <div className="text-xs text-nova-dim font-mono hidden sm:block">
-              {jobs.length} job{jobs.length !== 1 ? 's' : ''}
-            </div>
+            <span>{jobs.length} job{jobs.length !== 1 ? 's' : ''}</span>
           </div>
         </div>
       </header>
 
       {/* ── main ─────────────────────────────────────── */}
-      <main className="relative z-10 max-w-6xl mx-auto px-6 py-8 flex flex-col gap-8">
+      <main className="max-w-5xl mx-auto px-6 py-8 flex flex-col gap-6">
 
-        {/* — New Job Panel ——————————————————————————— */}
+        {/* — New Job ———————————————————————————————————*/}
         <section aria-labelledby="section-new-job">
-          <div className="rounded-2xl border border-nova-border bg-nova-card/80 backdrop-blur-sm overflow-hidden">
-            {/* section header */}
-            <div className="border-b border-nova-border px-6 py-4 flex items-center gap-3">
-              <div className="w-7 h-7 rounded-lg bg-nova-accent/12 flex items-center justify-center text-nova-accent text-sm">
-                ＋
-              </div>
-              <div>
-                <h2 id="section-new-job" className="text-sm font-bold text-nova-primary">
-                  Nuevo Job de Docking
-                </h2>
-                <p className="text-xs text-nova-muted">
-                  Arrastra tus archivos y configura los parámetros
-                </p>
-              </div>
+          <div className="rounded-lg border border-nova-border bg-nova-card overflow-hidden">
+            <div className="border-b border-nova-border px-5 py-3.5">
+              <h2 id="section-new-job" className="text-xs font-semibold text-nova-muted uppercase tracking-widest">
+                Nuevo Job
+              </h2>
             </div>
-            <div className="p-6">
+            <div className="p-5">
               <DockingForm onJobCreated={addJob} />
             </div>
           </div>
         </section>
 
-        {/* — Jobs Panel ———————————————————————————————— */}
+        {/* — Jobs ——————————————————————————————————————*/}
         <section aria-labelledby="section-jobs">
-          <div className="rounded-2xl border border-nova-border bg-nova-card/80 backdrop-blur-sm overflow-hidden">
-            {/* section header */}
-            <div className="border-b border-nova-border px-6 py-4 flex items-center gap-3">
-              <div className="w-7 h-7 rounded-lg bg-nova-success/12 flex items-center justify-center text-nova-success text-sm">
-                📋
-              </div>
-              <div>
-                <h2 id="section-jobs" className="text-sm font-bold text-nova-primary">
-                  Jobs
-                </h2>
-                <p className="text-xs text-nova-muted">
-                  Historial de cálculos · se actualiza cada 3 s
-                </p>
-              </div>
+          <div className="rounded-lg border border-nova-border bg-nova-card overflow-hidden">
+            <div className="border-b border-nova-border px-5 py-3.5 flex items-center justify-between">
+              <h2 id="section-jobs" className="text-xs font-semibold text-nova-muted uppercase tracking-widest">
+                Jobs
+              </h2>
+              <span className="text-xs text-nova-dim font-mono">actualiza cada 3 s</span>
             </div>
-            <div className="p-6">
+            <div className="p-5">
               <JobList
                 jobs={jobs}
                 loading={loading}
@@ -105,8 +72,8 @@ export default function App() {
       </main>
 
       {/* ── footer ───────────────────────────────────── */}
-      <footer className="relative z-10 border-t border-nova-border mt-12 py-6 text-center text-xs text-nova-dim">
-        NOVA Docking · AutoDock Vina · meeko · RDKit
+      <footer className="border-t border-nova-border mt-8 py-4 text-center text-xs text-nova-dim font-mono">
+        AutoDock Vina · meeko · RDKit
       </footer>
     </div>
   )

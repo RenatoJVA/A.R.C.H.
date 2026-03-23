@@ -12,6 +12,8 @@ Flujo:
 """
 
 import sys
+sys.stdout.reconfigure(encoding='utf-8')
+sys.stderr.reconfigure(encoding='utf-8')
 import re
 import shutil
 import subprocess
@@ -72,7 +74,7 @@ def container_python(script: str, work_dir: Path) -> subprocess.CompletedProcess
     los problemas de escapado de 'python3 -c "..."'.
     """
     script_file = work_dir / "_tmp_script.py"
-    script_file.write_text(textwrap.dedent(script))
+    script_file.write_text(textwrap.dedent(script), encoding="utf-8")
     try:
         return container_run("python3 _tmp_script.py", work_dir)
     finally:
@@ -162,6 +164,7 @@ def pdb_to_pdbqt(pdb_file: Path) -> Path:
 # Script Python que se ejecutará DENTRO del contenedor para agregar Hs y
 # generar la conformación 3D. Se define aquí como constante para claridad.
 _ADD_HYDROGENS_SCRIPT = """\
+# -*- coding: utf-8 -*-
 from rdkit import Chem
 from rdkit.Chem import AllChem
 

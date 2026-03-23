@@ -11,26 +11,26 @@ interface JobListProps {
 export function JobList({ jobs, loading, error, onDeleted }: JobListProps) {
   if (loading && jobs.length === 0) {
     return (
-      <div className="flex items-center justify-center py-16 text-nova-muted gap-3">
-        <span className="w-5 h-5 border-2 border-nova-accent/30 border-t-nova-accent rounded-full animate-spin" />
-        Conectando con el backend…
+      <div className="flex items-center justify-center py-16 text-nova-muted gap-3 text-xs font-mono">
+        <span className="w-4 h-4 border border-nova-accent/30 border-t-nova-accent rounded-full animate-spin" />
+        Sincronizando con backend...
       </div>
     )
   }
 
   if (error) {
     return (
-      <div className="rounded-xl bg-nova-error/8 border border-nova-error/25 px-4 py-3 text-nova-error text-sm">
-        ⚠ {error}
+      <div className="rounded border border-nova-error/20 bg-nova-error/5 px-4 py-3 text-nova-error text-[11px] font-medium">
+        {error}
       </div>
     )
   }
 
   if (jobs.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center py-20 gap-4 text-nova-muted">
-        <span className="text-5xl opacity-30">🧬</span>
-        <p className="text-sm">No hay jobs todavía. ¡Lanza tu primer docking!</p>
+      <div className="flex flex-col items-center justify-center py-20 gap-3 text-nova-muted">
+        <p className="text-xs font-medium uppercase tracking-[0.15em] opacity-40">Sin actividad reciente</p>
+        <p className="text-[11px] opacity-60">Configura y lanza un nuevo job para comenzar.</p>
       </div>
     )
   }
@@ -43,27 +43,29 @@ export function JobList({ jobs, loading, error, onDeleted }: JobListProps) {
   const ordered = [...running, ...pending, ...completed, ...failed]
 
   return (
-    <div id="job-list" className="flex flex-col gap-3">
+    <div id="job-list" className="flex flex-col gap-4">
       {/* summary chips */}
-      <div className="flex flex-wrap gap-2 pb-1">
+      <div className="flex flex-wrap gap-2 pb-2">
         {[
-          { label: 'En curso',    count: running.length,   color: 'text-nova-accent'   },
-          { label: 'Completados', count: completed.length, color: 'text-nova-success'  },
-          { label: 'Fallidos',    count: failed.length,    color: 'text-nova-error'    },
-          { label: 'Pendientes',  count: pending.length,   color: 'text-nova-muted'    },
+          { label: 'en curso',    count: running.length,   color: 'text-nova-accent'   },
+          { label: 'completados', count: completed.length, color: 'text-nova-success'  },
+          { label: 'fallidos',    count: failed.length,    color: 'text-nova-error'    },
+          { label: 'en cola',     count: pending.length,   color: 'text-nova-muted'    },
         ].filter((c) => c.count > 0).map(({ label, count, color }) => (
           <span
             key={label}
-            className={`text-xs font-semibold px-2.5 py-1 rounded-full bg-nova-surface border border-nova-border ${color}`}
+            className={`text-[9px] font-bold px-2 py-0.5 rounded border border-nova-border/50 bg-nova-surface uppercase tracking-wider ${color}`}
           >
             {count} {label}
           </span>
         ))}
       </div>
 
-      {ordered.map((job) => (
-        <JobCard key={job.id} job={job} onDeleted={onDeleted} />
-      ))}
+      <div className="flex flex-col gap-3">
+        {ordered.map((job) => (
+          <JobCard key={job.id} job={job} onDeleted={onDeleted} />
+        ))}
+      </div>
     </div>
   )
 }
