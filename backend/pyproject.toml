@@ -1,0 +1,11 @@
+[project]
+name = "nova-docking-backend"
+version = "0.1.0"
+description = "NOVA Docking – FastAPI REST backend"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "python-multipart>=0.0.9",
+]

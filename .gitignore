@@ -1,0 +1,41 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE and Editor files
+.vscode-test/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.settings/
+.classpath
+
+# Credentials and secrets
+.env
+.env.*
+*.key
+*.pem
+
+# Dependencies (if any at root)
+node_modules/
+__pycache__/
+.venv/
+venv/
+
+# Build and dist
+build/
+dist/
+out/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Docker
+.docker/

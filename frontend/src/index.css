@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── base resets ───────────────────────────── */
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    background-color: #050810;
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+  }
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track  { background: #0d1117; }
+  ::-webkit-scrollbar-thumb  { background: #334155; border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: #6382ff; }
+}
+
+/* ── component helpers ─────────────────────── */
+@layer components {
+  /* drag-over active state applied via JS className */
+  .drop-zone-active {
+    border-color: #6382ff;
+    background-color: rgba(99, 130, 255, 0.08);
+    box-shadow: 0 0 32px rgba(99, 130, 255, 0.2) inset;
+  }
+
+  /* animated gradient progress bar */
+  .gradient-bar {
+    background: linear-gradient(90deg, #6382ff, #a78bfa, #6382ff);
+    background-size: 200% 100%;
+    animation: gradientShift 2s linear infinite;
+  }
+
+  /* terminal log line colours */
+  .log-success { color: #34d399; }
+  .log-error   { color: #f87171; }
+  .log-warning { color: #fbbf24; }
+  .log-info    { color: #60a5fa; }
+  .log-cmd     { color: #fbbf24; }
+}
+
+/* ── keyframes ─────────────────────────────── */
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
