@@ -12,8 +12,9 @@ Flujo:
 """
 
 import sys
-sys.stdout.reconfigure(encoding='utf-8')
-sys.stderr.reconfigure(encoding='utf-8')
+
+sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
 import re
 import shutil
 import subprocess
@@ -390,6 +391,8 @@ def run_docking(
 #  5.  MAIN
 # ═══════════════════════════════════════════════════════════════════════════════
 def main() -> None:
+    global CONTAINER_ENGINE, CONTAINER_IMAGE
+
     parser = argparse.ArgumentParser(
         description="Pipeline de docking molecular con AutoDock Vina.",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
@@ -403,11 +406,17 @@ def main() -> None:
     parser.add_argument("--energy-range", type=float, default=DEFAULTS["energy_range"])
     parser.add_argument("--cpu-per-job", type=int, default=DEFAULTS["cpu_per_job"])
     parser.add_argument("--parallel-jobs", type=int, default=DEFAULTS["parallel_jobs"])
+    parser.add_argument("--container-engine", type=str, default=CONTAINER_ENGINE)
+    parser.add_argument("--container-image", type=str, default=CONTAINER_IMAGE)
     parser.add_argument("--ligands-sdf", type=str, default="ligands/ligands.sdf")
     parser.add_argument("--proteins-dir", type=str, default="proteins")
     parser.add_argument("--ligands-dir", type=str, default="ligands")
     parser.add_argument("--results-dir", type=str, default="results")
     args = parser.parse_args()
+
+    # Actualizamos las globales con los valores recibidos
+    CONTAINER_ENGINE = args.container_engine
+    CONTAINER_IMAGE = args.container_image
 
     base = Path.cwd()
     ligands_sdf = base / args.ligands_sdf
@@ -508,11 +517,3 @@ def main() -> None:
                 print(f"\n  ✗ Falló: {name} → {e}", file=sys.stderr)
 
     print("\n══════════════════════════════════════════════════")
-    print("  ✓ PIPELINE COMPLETADO")
-    print(f"  Resultados  : {results_dir}")
-    print(f"  Mejores poses: {results_dir / 'bests'}")
-    print("══════════════════════════════════════════════════\n")
-
-
-if __name__ == "__main__":
-    main()

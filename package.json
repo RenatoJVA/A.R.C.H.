@@ -1,0 +1,70 @@
+{
+  "name": "arch",
+  "version": "1.0.0",
+  "description": "ARCH - Automated Receptor–Compound Handling ",
+  "main": "electron-main.js",
+  "type": "commonjs",
+  "private": true,
+  "author": {
+    "name": "Renato Valencia",
+    "email": "renato.vace@gmail.com"
+  },
+  "contributors": [
+    {
+      "name": "Renato Valencia",
+      "email": "renato.vace@gmail.com"
+    }
+  ],
+  "scripts": {
+    "start": "electron .",
+    "build:icons": "node scripts/build-icons.js",
+    "build:frontend": "cd frontend && bun run build",
+    "build:backend": "cd backend && uv run pyinstaller arch-backend.spec",
+    "dist": "electron-builder",
+    "build": "bun run build:frontend && bun run build:backend && bun run dist"
+  },
+  "devDependencies": {
+    "electron": "^41.0.0",
+    "electron-builder": "^26.8.1"
+  },
+  "build": {
+    "appId": "com.arch.docking",
+    "productName": "ARCH",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron-main.js",
+      "preload.js",
+      "frontend/dist/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "frontend/public/arch.png",
+      "extraResources": [
+        {
+          "from": "backend/dist/arch-backend.exe",
+          "to": "arch-backend.exe"
+        }
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Science",
+      "icon": "frontend/public/arch.png",
+      "extraResources": [
+        {
+          "from": "backend/dist/arch-backend",
+          "to": "arch-backend"
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

@@ -102,29 +102,34 @@ def remove_job(job_id: str) -> None:
 
 def _run_pipeline(job_id: str, job_dir: Path, params: DockingParams) -> None:
     """
-    Spawn ``pipeline.py`` as a child process and stream its stdout lines
+    Spawn child process and stream its stdout lines
     back to SSE subscribers via the store's broadcast mechanism.
-
-    This function runs in a daemon thread — it MUST NOT raise unhandled
-    exceptions (FastAPI's event loop is on a different thread).
     """
     store.update_job(job_id, status=JobStatus.RUNNING, started_at=now_iso())
     store.broadcast(job_id, f"[NOVA] Job {job_id} started")
 
-    cmd: list[str] = [
-        sys.executable,
-        str(settings.pipeline_script),
-        "--times",           str(params.times),
-        "--margin",          str(params.margin),
-        "--num-modes",       str(params.num_modes),
-        "--exhaustiveness",  str(params.exhaustiveness),
-        "--energy-range",    str(params.energy_range),
-        "--cpu-per-job",     str(params.cpu_per_job),
-        "--parallel-jobs",   str(params.parallel_jobs),
-        "--ligands-sdf",     str(job_dir / "ligands" / "ligands.sdf"),
-        "--proteins-dir",    str(job_dir / "proteins"),
-        "--ligands-dir",     str(job_dir / "ligands"),
-        "--results-dir",     str(job_dir / "results"),
+    # Determinamos el comando base según si estamos en modo congelado (PyInstaller) o no
+    if getattr(sys, "frozen", False):
+        base_cmd = [sys.executable, "--pipeline"]
+    else:
+        # En desarrollo, necesitamos apuntar al script main.py del root del backend
+        main_py = Path(__file__).resolve().parents[2] / "main.py"
+        base_cmd = [sys.executable, str(main_py), "--pipeline"]
+
+    cmd: list[str] = base_cmd + [
+        "--times",            str(params.times),
+        "--margin",           str(params.margin),
+        "--num-modes",        str(params.num_modes),
+        "--exhaustiveness",   str(params.exhaustiveness),
+        "--energy-range",     str(params.energy_range),
+        "--cpu-per-job",      str(params.cpu_per_job),
+        "--parallel-jobs",    str(params.parallel_jobs),
+        "--container-engine", settings.container_engine,
+        "--container-image",  settings.container_image,
+        "--ligands-sdf",      str(job_dir / "ligands" / "ligands.sdf"),
+        "--proteins-dir",     str(job_dir / "proteins"),
+        "--ligands-dir",      str(job_dir / "ligands"),
+        "--results-dir",      str(job_dir / "results"),
     ]
 
     store.broadcast(job_id, f"[CMD] {' '.join(cmd)}")

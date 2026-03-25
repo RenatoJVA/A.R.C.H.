@@ -2,9 +2,11 @@
 
 import type { DockingJob, SubmitJobPayload } from './types'
 
-// In dev, Vite proxies /api → http://localhost:8000 (see vite.config.ts)
-// In prod, set VITE_API_URL to the deployed backend URL.
-const BASE = (import.meta.env.VITE_API_URL as string | undefined) ?? ''
+// En desarrollo, Vite hace proxy de /api → http://localhost:8000
+// En producción (Electron), cargamos vía file://, por lo que necesitamos la URL completa.
+const isProd = import.meta.env.PROD
+const BASE = (import.meta.env.VITE_API_URL as string | undefined) 
+             ?? (isProd ? 'http://localhost:8000' : '')
 
 // ── helpers ───────────────────────────────────────────────────────────────────
 async function handleResponse<T>(res: Response): Promise<T> {
