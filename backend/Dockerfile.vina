@@ -1,13 +1,11 @@
 FROM ghcr.io/metaphorme/vina-all:v1.2.5
 
-# Instalamos pip y rdkit (vía apt) y el resto vía pip para evitar errores de nombres
 RUN apt-get update && apt-get install -y --no-install-recommends \
     python3-pip \
     python3-rdkit \
     git \
     && rm -rf /var/lib/apt/lists/*
 
-# Instalamos meeko y sus dependencias de Python
 RUN pip install --no-cache-dir \
     rdkit \
     numpy \
@@ -19,9 +17,5 @@ RUN pip install --no-cache-dir \
 
 WORKDIR /data
 
-# Dejamos el ENTRYPOINT vacío y CMD en bash.
-# Esto permite:
-# 1. 'podman run -it image' -> Entra a bash (por defecto)
-# 2. 'podman run image mk_prepare_ligand.py' -> Ejecuta el script correctamente
 ENTRYPOINT []
 CMD ["/bin/bash"]
